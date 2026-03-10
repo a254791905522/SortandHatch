@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort and Hatch – Privacy Policy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --egg-yellow: #FFD93D;
+            --egg-pink: #FF6B8A;
+            --egg-blue: #6EC6FF;
+            --egg-green: #7ED68A;
+            --egg-purple: #B388FF;
+            --bg-warm: #FFF9E6;
+            --text-dark: #2D2215;
+            --text-mid: #5C4A32;
+            --text-light: #8B7355;
+            --card-bg: #ffffff;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Nunito", "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.75;
+            color: var(--text-dark);
+            background: var(--bg-warm);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            padding: 20px 28px;
+            max-width: 860px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .top-bar a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .top-bar a:hover {
+            color: var(--egg-pink);
+        }
+
+        .top-bar svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .policy-hero {
+            max-width: 860px;
+            margin: 0 auto 40px;
+            padding: 0 28px;
+            text-align: center;
+        }
+
+        .policy-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--egg-yellow), #FFB347);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(255, 179, 71, 0.3);
+        }
+
+        .policy-hero h1 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        .policy-date {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .policy-body {
+            max-width: 860px;
+            margin: 0 auto 60px;
+            padding: 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .policy-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 28px 28px 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .dot-yellow { background: rgba(255, 217, 61, 0.2); }
+        .dot-pink { background: rgba(255, 107, 138, 0.15); }
+        .dot-blue { background: rgba(110, 198, 255, 0.2); }
+        .dot-green { background: rgba(126, 214, 138, 0.2); }
+        .dot-purple { background: rgba(179, 136, 255, 0.15); }
+        .dot-orange { background: rgba(255, 179, 71, 0.2); }
+
+        .card-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .policy-card p {
+            font-size: 13.5px;
+            color: var(--text-mid);
+            margin-top: 0;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .policy-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-card ul {
+            margin: 8px 0 10px;
+            padding-left: 20px;
+        }
+
+        .policy-card li {
+            font-size: 13.5px;
+            color: var(--text-mid);
+            margin-bottom: 6px;
+            line-height: 1.7;
+        }
+
+        .policy-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 217, 61, 0.08), rgba(126, 214, 138, 0.08));
+            border-left: 3px solid var(--egg-green);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            margin: 12px 0 6px;
+        }
+
+        .highlight-box p {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(110, 198, 255, 0.08);
+        }
+
+        .contact-block .cb-icon {
+            font-size: 20px;
+        }
+
+        .contact-block a {
+            color: var(--egg-pink);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        .contact-block a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 20px 28px 28px;
+            font-size: 11px;
+            color: var(--text-light);
+            background: var(--bg-warm);
+        }
+
+        .footer-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-inner a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-inner a:hover {
+            color: var(--egg-pink);
+        }
+
+        @media (max-width: 640px) {
+            .policy-hero h1 {
+                font-size: 26px;
+            }
+
+            .policy-card {
+                padding: 22px 20px 20px;
+            }
+
+            .card-header h2 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="top-bar">
+            <a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                Back to Sort and Hatch
+            </a>
+        </div>
+
+        <div class="policy-hero">
+            <div class="policy-icon">🔒</div>
+            <h1>Privacy Policy</h1>
+            <div class="policy-date">Effective Date: March 1, 2026</div>
+        </div>
+
+        <main>
+            <div class="policy-body">
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-yellow">🥚</div>
+                        <h2>About This Policy</h2>
+                    </div>
+                    <p>Welcome to <strong>Sort and Hatch</strong>. Your privacy matters to us. This Privacy Policy describes what information we collect when you use our mobile application, how we handle it, and the choices available to you. By downloading or using Sort and Hatch, you agree to the terms outlined in this document.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-green">🛡️</div>
+                        <h2>Data We Do Not Collect</h2>
+                    </div>
+                    <div class="highlight-box">
+                        <p>Sort and Hatch does not collect any personal data from its users.</p>
+                    </div>
+                    <p>We designed Sort and Hatch to be a fun, offline-friendly puzzle experience. The game does not require account registration, login credentials, or any personal identifiers. We do not gather names, email addresses, phone numbers, payment details, or physical addresses through the app.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-blue">📱</div>
+                        <h2>Device &amp; Technical Information</h2>
+                    </div>
+                    <p>Sort and Hatch may automatically receive basic, non-identifying technical information that your device transmits when interacting with app distribution platforms (such as the Apple App Store). This can include:</p>
+                    <ul>
+                        <li>Device model and operating system version</li>
+                        <li>App version installed</li>
+                        <li>General crash or performance data provided by the platform</li>
+                    </ul>
+                    <p>This data is aggregated and anonymized. It helps us identify bugs, improve performance, and ensure compatibility across supported devices. We cannot use this information to identify any individual user.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-pink">🔗</div>
+                        <h2>Third-Party Services</h2>
+                    </div>
+                    <p>Sort and Hatch is distributed through the Apple App Store, which operates under its own privacy policy and terms of service. We encourage you to review Apple's privacy practices for information about how they handle data related to app downloads and usage.</p>
+                    <p>The app itself does not integrate third-party analytics SDKs, advertising networks, or social media tracking tools. Your gameplay experience remains private.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-purple">👶</div>
+                        <h2>Children's Privacy</h2>
+                    </div>
+                    <p>Sort and Hatch is rated 4+ and is suitable for players of all ages, including children. Since we do not collect personal data, there is no risk of inadvertently gathering information from minors. We are committed to complying with the Children's Online Privacy Protection Act (COPPA) and similar regulations worldwide.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-orange">🔐</div>
+                        <h2>Data Security</h2>
+                    </div>
+                    <p>Although Sort and Hatch does not collect personal data, we still take security seriously. Game progress and preferences are stored locally on your device using standard iOS storage mechanisms. This data never leaves your device and is not accessible to us or any third party.</p>
+                    <p>If you delete the app, all locally stored game data will be permanently removed from your device.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-green">⚖️</div>
+                        <h2>Your Rights</h2>
+                    </div>
+                    <p>Since Sort and Hatch does not collect or store personal data on our servers, traditional data-subject rights (such as access, correction, deletion, or portability requests) do not apply in the conventional sense. However, you always retain full control over locally stored game data by managing or deleting the app on your device.</p>
+                    <p>If you reside in the European Economic Area, California, or any jurisdiction with specific privacy legislation, rest assured that our no-collection approach inherently aligns with the protective intent of those regulations.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-blue">🔄</div>
+                        <h2>Policy Updates</h2>
+                    </div>
+                    <p>We may revise this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. When we make material changes, we will update the "Effective Date" at the top of this page. We recommend checking this page periodically to stay informed about how we protect your privacy.</p>
+                </div>
+
+                <div class="policy-card">
+                    <div class="card-header">
+                        <div class="card-dot dot-pink">💬</div>
+                        <h2>Contact Us</h2>
+                    </div>
+                    <p>If you have any questions, concerns, or feedback about this Privacy Policy or Sort and Hatch, feel free to reach out:</p>
+                    <div class="contact-block">
+                        <span class="cb-icon">✉️</span>
+                        <a href="mailto:sharonakinyi170@proton.me">sharonakinyi170@proton.me</a>
+                    </div>
+                    <p>We will do our best to respond promptly and address your inquiry.</p>
+                </div>
+
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div>&copy; <span id="year"></span> Sort and Hatch. All rights reserved.</div>
+                <a href="index.html">Home</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

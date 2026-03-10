@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort and Hatch – Color Sorting Puzzle Game</title>
+    <meta name="description" content="Sort colorful egg trays, solve fun puzzles, and watch stacks transform into adorable ducks. A relaxing yet brain-teasing puzzle game for all ages.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --egg-yellow: #FFD93D;
+            --egg-pink: #FF6B8A;
+            --egg-blue: #6EC6FF;
+            --egg-green: #7ED68A;
+            --egg-purple: #B388FF;
+            --bg-warm: #FFF9E6;
+            --text-dark: #2D2215;
+            --text-mid: #5C4A32;
+            --text-light: #8B7355;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Nunito", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1060px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--egg-yellow), #FFB347);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 3px 10px rgba(255, 179, 71, 0.35);
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-dark);
+        }
+
+        nav a {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--egg-pink);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .hero {
+            max-width: 1060px;
+            margin: 36px auto 0;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--egg-pink);
+            background: rgba(255, 107, 138, 0.1);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-dark) 0%, #7B5E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--text-mid);
+            max-width: 460px;
+            margin-bottom: 28px;
+        }
+
+        .hero-meta {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 28px;
+        }
+
+        .cta-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--egg-yellow) 0%, #FFB347 100%);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            box-shadow: 0 4px 18px rgba(255, 179, 71, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 179, 71, 0.45);
+        }
+
+        .cta-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .cta-sub {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .egg-showcase {
+            border-radius: 32px;
+            background: linear-gradient(160deg, #FFF4D6 0%, #FFE8B0 40%, #FFD2A8 100%);
+            padding: 32px;
+            box-shadow:
+                0 20px 50px rgba(200, 150, 50, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .egg-showcase::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 107, 138, 0.12);
+        }
+
+        .egg-showcase::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(110, 198, 255, 0.12);
+        }
+
+        .egg-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .egg-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .egg {
+            width: 100%;
+            aspect-ratio: 1 / 1.15;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1), inset 0 -4px 6px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .egg::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 25%;
+            width: 30%;
+            height: 20%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .egg-yellow { background: linear-gradient(160deg, #FFE66D, #FFD93D); }
+        .egg-pink { background: linear-gradient(160deg, #FF8AAE, #FF6B8A); }
+        .egg-blue { background: linear-gradient(160deg, #8DD4FF, #6EC6FF); }
+        .egg-green { background: linear-gradient(160deg, #96E6A1, #7ED68A); }
+        .egg-purple { background: linear-gradient(160deg, #C9A0FF, #B388FF); }
+
+        .duck-result {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-mid);
+            position: relative;
+            z-index: 1;
+        }
+
+        .duck-emoji {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 4px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .features {
+            max-width: 1060px;
+            margin: 80px auto 0;
+            padding: 0 28px;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .features-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--egg-blue);
+            margin-bottom: 10px;
+        }
+
+        .features-title {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .fi-yellow { background: rgba(255, 217, 61, 0.2); }
+        .fi-pink { background: rgba(255, 107, 138, 0.15); }
+        .fi-blue { background: rgba(110, 198, 255, 0.2); }
+        .fi-green { background: rgba(126, 214, 138, 0.2); }
+        .fi-purple { background: rgba(179, 136, 255, 0.15); }
+        .fi-orange { background: rgba(255, 179, 71, 0.2); }
+
+        .feature-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-mid);
+        }
+
+        .how-to-play {
+            max-width: 1060px;
+            margin: 0 auto 80px;
+            padding: 0 28px;
+        }
+
+        .how-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .steps-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .sn-1 { background: var(--egg-pink); }
+        .sn-2 { background: var(--egg-blue); }
+        .sn-3 { background: var(--egg-green); }
+        .sn-4 { background: var(--egg-yellow); color: var(--text-dark); }
+
+        .step-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step-card p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-mid);
+        }
+
+        .download-banner {
+            max-width: 1060px;
+            margin: 0 auto 80px;
+            padding: 0 28px;
+        }
+
+        .banner-inner {
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--egg-yellow) 0%, var(--egg-pink) 50%, var(--egg-purple) 100%);
+            padding: 48px 40px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 12px 40px rgba(255, 107, 138, 0.25);
+        }
+
+        .banner-inner h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .banner-inner p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .banner-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transition: transform 0.15s ease;
+        }
+
+        .banner-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 20px 28px 28px;
+            font-size: 11px;
+            color: var(--text-light);
+            background: var(--bg-warm);
+        }
+
+        .footer-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--egg-pink);
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                margin-top: 20px;
+            }
+
+            .hero-title {
+                font-size: 34px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .banner-inner {
+                padding: 36px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .steps-row {
+                grid-template-columns: 1fr;
+            }
+
+            .egg-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <div class="brand">
+                <div class="brand-icon">🥚</div>
+                <div class="brand-name">Sort and Hatch</div>
+            </div>
+            <nav>
+                <a href="privacy.html">Privacy Policy</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <div class="hero-badge">Puzzle Game</div>
+                    <h1 class="hero-title">Sort Eggs.<br>Hatch Ducks.<br>Have Fun.</h1>
+                    <p class="hero-desc">
+                        A delightful color-sorting puzzle game where you organize colorful egg trays into matching stacks.
+                        Complete a stack and watch it transform into an adorable duck! 10 unique levels of brain-teasing fun await.
+                    </p>
+                    <p class="hero-meta">
+                        Free on iPhone &amp; iPad &middot; iOS 15+ &middot; Ages 4+
+                    </p>
+                    <div class="cta-row">
+                        <a class="cta-btn" href="https://apps.apple.com/us/app/sort-and-hatch/id6760007044?uo=4" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.97 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+                            Download Free
+                        </a>
+                        <span class="cta-sub">Available on the App Store</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="egg-showcase">
+                        <div class="egg-grid">
+                            <div class="egg-stack">
+                                <div class="egg egg-yellow"></div>
+                                <div class="egg egg-pink"></div>
+                                <div class="egg egg-blue"></div>
+                            </div>
+                            <div class="egg-stack">
+                                <div class="egg egg-pink"></div>
+                                <div class="egg egg-green"></div>
+                                <div class="egg egg-yellow"></div>
+                            </div>
+                            <div class="egg-stack">
+                                <div class="egg egg-blue"></div>
+                                <div class="egg egg-yellow"></div>
+                                <div class="egg egg-green"></div>
+                            </div>
+                            <div class="egg-stack">
+                                <div class="egg egg-green"></div>
+                                <div class="egg egg-blue"></div>
+                                <div class="egg egg-pink"></div>
+                            </div>
+                        </div>
+                        <div class="duck-result">
+                            <span class="duck-emoji">🐥🐥🐥🐥</span>
+                            Sort them all to hatch!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="features-header">
+                    <div class="features-label">Why You'll Love It</div>
+                    <h2 class="features-title">Puzzle Meets Play</h2>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon fi-yellow">🧩</div>
+                        <h3>10 Unique Levels</h3>
+                        <p>Each level brings different objectives and increasing difficulty. From simple sorting to time-limited challenges, there's always something new.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon fi-pink">🐣</div>
+                        <h3>Cute Duck Hatching</h3>
+                        <p>Complete a stack with one single color and watch it magically transform into an adorable duck. Collect them all to clear each level!</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon fi-blue">✨</div>
+                        <h3>Power-Ups &amp; Boosters</h3>
+                        <p>Use Hints, Lifts, Undo, Extra Time, and more to overcome tricky puzzles. Smart use of power-ups is key to mastering harder levels.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon fi-green">👆</div>
+                        <h3>Intuitive Controls</h3>
+                        <p>Simply tap to select and tap again to move. Smooth, responsive controls make sorting egg trays feel natural and satisfying.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon fi-purple">🧠</div>
+                        <h3>Brain-Teasing Fun</h3>
+                        <p>Challenge your logic and planning skills. Think ahead, strategize your moves, and find the optimal path to sort every tray perfectly.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon fi-orange">😌</div>
+                        <h3>Relaxing Experience</h3>
+                        <p>Colorful visuals and satisfying animations create a calming atmosphere. Perfect for unwinding while keeping your mind sharp.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-to-play">
+                <div class="how-header">
+                    <div class="features-label">Getting Started</div>
+                    <h2 class="features-title">How to Play</h2>
+                </div>
+                <div class="steps-row">
+                    <div class="step-card">
+                        <div class="step-num sn-1">1</div>
+                        <h4>Tap a Stack</h4>
+                        <p>Select the top egg tray or multiple trays of the same color from any stack.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num sn-2">2</div>
+                        <h4>Move to Match</h4>
+                        <p>Tap another stack to move. The top color of the target must match your selection.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num sn-3">3</div>
+                        <h4>Complete Stacks</h4>
+                        <p>Fill a stack with a single color to complete it and trigger the transformation.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num sn-4">4</div>
+                        <h4>Hatch Ducks!</h4>
+                        <p>Completed stacks turn into cute ducks. Hatch them all to win the level!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="download-banner">
+                <div class="banner-inner">
+                    <h2>Ready to Sort and Hatch?</h2>
+                    <p>Download now and start your egg-sorting adventure. It's free!</p>
+                    <a class="banner-cta" href="https://apps.apple.com/us/app/sort-and-hatch/id6760007044?uo=4" target="_blank" rel="noopener noreferrer">
+                        Get It on the App Store
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div>&copy; <span id="year"></span> Sort and Hatch. All rights reserved.</div>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="https://apps.apple.com/us/app/sort-and-hatch/id6760007044?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
